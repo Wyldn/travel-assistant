@@ -87,7 +87,7 @@ hr { border-color: rgba(255,255,255,0.06) !important; }
 # Hero banner
 st.markdown("""
 <div class="hero">
-  <h1>✈️ AI Travel Assistant</h1>
+  <h1>AI Travel Assistant</h1>
   <p>Three specialized AI agents collaborate in real-time to plan your perfect trip — itinerary, budget, and booking in one shot.</p>
   <div class="byline">Built by <a href="https://linkedin.com/in/rishimannava/" target="_blank">Rishikanth Mannava</a> · Powered by Claude + LangGraph</div>
 </div>
@@ -95,7 +95,7 @@ st.markdown("""
 st.divider()
 
 with st.sidebar:
-    st.header("🗺️ Trip Details")
+    st.header("Trip Details")
     destination = st.text_input("Destination", placeholder="e.g. Paris, Tokyo, Rome")
     origin      = st.text_input("Flying from", placeholder="e.g. Los Angeles")
     duration    = st.slider("Trip duration (days)", 1, 21, 7)
@@ -106,7 +106,7 @@ with st.sidebar:
                     ["Culture & History","Food & Dining","Adventure","Relaxation","Nightlife","Shopping"],
                     default=["Culture & History","Food & Dining"])
     st.divider()
-    go = st.button("🚀 Plan My Trip", use_container_width=True, type="primary")
+    go = st.button("Plan My Trip", use_container_width=True, type="primary")
 
 if go:
     if not destination or not origin:
@@ -119,7 +119,7 @@ if go:
             "Create a detailed day-by-day itinerary, full budget breakdown, and booking guidance."
         )
 
-        with st.spinner("🤖 Agents are collaborating on your trip..."):
+        with st.spinner("Agents are collaborating on your trip..."):
             graph = build_graph()
             result = graph.invoke({
                 "user_input": user_input,
@@ -139,24 +139,24 @@ if go:
         st.divider()
 
         st.markdown('<div class="agent-box itinerary-box">'
-                    '<div class="agent-label">🗓️ Itinerary Agent</div>', unsafe_allow_html=True)
+                    '<div class="agent-label">Itinerary Agent</div>', unsafe_allow_html=True)
         st.markdown(result.get("itinerary", "No itinerary generated."))
         st.markdown('</div>', unsafe_allow_html=True)
 
         st.markdown('<div class="agent-box budget-box">'
-                    '<div class="agent-label">💰 Budget Agent</div>', unsafe_allow_html=True)
+                    '<div class="agent-label">Budget Agent</div>', unsafe_allow_html=True)
         st.markdown(result.get("budget_plan", "No budget plan generated."))
         st.markdown('</div>', unsafe_allow_html=True)
 
         st.markdown('<div class="agent-box booking-box">'
-                    '<div class="agent-label">🏨 Booking Agent</div>', unsafe_allow_html=True)
+                    '<div class="agent-label">Booking Agent</div>', unsafe_allow_html=True)
         st.markdown(result.get("booking_advice", "No booking advice generated."))
         st.markdown('</div>', unsafe_allow_html=True)
 
 else:
-    st.markdown("### 👈 Fill in your trip details in the sidebar to get started")
+    st.markdown("### Fill in your trip details in the sidebar to get started")
     c1, c2, c3 = st.columns(3)
-    c1.markdown('<div class="feature-card"><h4>🗓️ Itinerary Agent</h4><p>Builds a detailed day-by-day plan tailored to your travel style and interests.</p></div>', unsafe_allow_html=True)
-    c2.markdown('<div class="feature-card"><h4>💰 Budget Agent</h4><p>Breaks down all costs and finds smart ways to stretch your budget further.</p></div>', unsafe_allow_html=True)
-    c3.markdown('<div class="feature-card"><h4>🏨 Booking Agent</h4><p>Gives you platform-specific, actionable steps to book everything efficiently.</p></div>', unsafe_allow_html=True)
+    c1.markdown('<div class="feature-card"><h4>Itinerary Agent</h4><p>Builds a detailed day-by-day plan tailored to your travel style and interests.</p></div>', unsafe_allow_html=True)
+    c2.markdown('<div class="feature-card"><h4>Budget Agent</h4><p>Breaks down all costs and finds smart ways to stretch your budget further.</p></div>', unsafe_allow_html=True)
+    c3.markdown('<div class="feature-card"><h4>Booking Agent</h4><p>Gives you platform-specific, actionable steps to book everything efficiently.</p></div>', unsafe_allow_html=True)
     st.markdown("<br><p style='text-align:center;font-size:12px;color:rgba(255,255,255,0.2)'>© 2025 Rishikanth Mannava</p>", unsafe_allow_html=True)

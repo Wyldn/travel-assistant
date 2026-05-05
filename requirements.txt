@@ -1,0 +1,7 @@
+anthropic
+langchain
+langchain-core
+langchain-anthropic
+langgraph
+streamlit
+python-dotenv

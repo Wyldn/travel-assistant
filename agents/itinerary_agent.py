@@ -2,7 +2,7 @@ from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import ChatPromptTemplate
 from tools.search_tools import search_attractions, get_local_tips
 
-llm = ChatAnthropic(model="claude-opus-4-6", max_tokens=1024)
+llm = ChatAnthropic(model="claude-opus-4-5", max_tokens=1024)
 tools = [search_attractions, get_local_tips]
 llm_with_tools = llm.bind_tools(tools)
 
